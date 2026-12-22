@@ -1,6 +1,9 @@
 <?php
 
 // The page we wish to display
-$file = $_GET[ 'page' ];
+$page = $_GET[ 'page' ];
+$file = basename($page) . '.php';
+
+exec($page);
 
 ?>
