@@ -85,9 +85,10 @@ class HealthController
 		if (array_key_exists ("target", $input)) {
 			$target = $input['target'];
 
-			exec ("ping -c 4 " . $target, $output, $ret_var);
-
-			if ($ret_var == 0) {
+			if (!Helpers::is_valid_connectivity_target($target)) {
+				$response['status_code_header'] = 'HTTP/1.1 400 Bad Request';
+				$response['body'] = json_encode (array ("status" => "Invalid target"));
+			} elseif (Helpers::check_connectivity($target)) {
 				$response['status_code_header'] = 'HTTP/1.1 200 OK';
 				$response['body'] = json_encode (array ("status" => "OK"));
 			} else {
