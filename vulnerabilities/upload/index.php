@@ -2,6 +2,7 @@
 
 define( 'DVWA_WEB_PAGE_TO_ROOT', '../../' );
 require_once DVWA_WEB_PAGE_TO_ROOT . 'dvwa/includes/dvwaPage.inc.php';
+require_once DVWA_WEB_PAGE_TO_ROOT . 'dvwa/includes/upload.inc.php';
 
 dvwaPageStartup( array( 'authenticated' ) );
 
@@ -31,10 +32,10 @@ switch( dvwaSecurityLevelGet() ) {
 
 require_once DVWA_WEB_PAGE_TO_ROOT . "vulnerabilities/upload/source/{$vulnerabilityFile}";
 
-// Check if folder is writeable
+// Check if the private upload directory is available
 $WarningHtml = '';
-if( !is_writable( $PHPUploadPath ) ) {
-	$WarningHtml .= "<div class=\"warning\">Incorrect folder permissions: {$PHPUploadPath}<br /><em>Folder is not writable.</em></div>";
+if( !dvwaUploadDirectory() ) {
+	$WarningHtml .= '<div class="warning">The private upload folder is unavailable or is not outside the web root.</div>';
 }
 // Is PHP-GD installed?
 if( ( !extension_loaded( 'gd' ) || !function_exists( 'gd_info' ) ) ) {
@@ -55,8 +56,7 @@ $page[ 'body' ] .= "
 			<br />
 			<input type=\"submit\" name=\"Upload\" value=\"Upload\" />\n";
 
-if( $vulnerabilityFile == 'impossible.php' )
-	$page[ 'body' ] .= "			" . tokenField();
+$page[ 'body' ] .= "			" . tokenField();
 
 $page[ 'body' ] .= "
 		</form>
