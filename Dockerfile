@@ -20,6 +20,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 COPY --chown=www-data:www-data . .
 COPY --chown=www-data:www-data config/config.inc.php.dist config/config.inc.php
 
+ENV DVWA_UPLOAD_DIR=/var/lib/dvwa/uploads
+RUN install -d -o www-data -g www-data -m 0700 /var/lib/dvwa/uploads
+
 # This is configuring the stuff for the API
 RUN cd /var/www/html/vulnerabilities/api \
  && composer install \

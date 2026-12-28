@@ -37,6 +37,9 @@ $_DVWA[ 'default_security_level' ] = getenv('DEFAULT_SECURITY_LEVEL') ?: 'imposs
 #   The default is 'en'. You may wish to set this to either 'en' or 'zh'.
 $_DVWA[ 'default_locale' ] = getenv('DEFAULT_LOCALE') ?: 'en';
 
+# Uploaded images are stored outside the web root.
+$_DVWA[ 'upload_dir' ] = getenv('DVWA_UPLOAD_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dvwa-uploads';
+
 # Disable authentication
 #   Some tools don't like working with authentication and passing cookies around
 #   so this setting lets you turn off authentication.

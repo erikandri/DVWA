@@ -661,7 +661,7 @@ function tokenField() {  # Return a field for the (CSRF) token
 
 
 // Setup Functions --
-$PHPUploadPath    = realpath( getcwd() . DIRECTORY_SEPARATOR . DVWA_WEB_PAGE_TO_ROOT . "hackable" . DIRECTORY_SEPARATOR . "uploads" ) . DIRECTORY_SEPARATOR;
+$PHPUploadPath    = rtrim( $_DVWA[ 'upload_dir' ] ?? ( getenv( 'DVWA_UPLOAD_DIR' ) ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dvwa-uploads' ), DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR;
 $PHPCONFIGPath       = realpath( getcwd() . DIRECTORY_SEPARATOR . DVWA_WEB_PAGE_TO_ROOT . "config");
 
 
