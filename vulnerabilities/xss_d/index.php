@@ -31,12 +31,6 @@ switch( dvwaSecurityLevelGet() ) {
 
 require_once DVWA_WEB_PAGE_TO_ROOT . "vulnerabilities/xss_d/source/{$vulnerabilityFile}";
 
-# For the impossible level, don't decode the querystring
-$decodeURI = "decodeURI";
-if ($vulnerabilityFile == 'impossible.php') {
-	$decodeURI = "";
-}
-
 $page[ 'body' ] = <<<EOF
 <div class="body_padded">
 	<h1>Vulnerability: DOM Based Cross Site Scripting (XSS)</h1>
@@ -48,16 +42,29 @@ $page[ 'body' ] = <<<EOF
 		<form name="XSS" method="GET">
 			<select name="default">
 				<script>
-					if (document.location.href.indexOf("default=") >= 0) {
-						var lang = document.location.href.substring(document.location.href.indexOf("default=")+8);
-						document.write("<option value='" + lang + "'>" + $decodeURI(lang) + "</option>");
-						document.write("<option value='' disabled='disabled'>----</option>");
+					const select = document.currentScript.parentElement;
+					const parameters = new URLSearchParams(window.location.search);
+
+					if (parameters.has("default")) {
+						const lang = parameters.get("default");
+						const selectedOption = document.createElement("option");
+						selectedOption.value = lang;
+						selectedOption.textContent = lang;
+						select.appendChild(selectedOption);
+
+						const separator = document.createElement("option");
+						separator.value = "";
+						separator.disabled = true;
+						separator.textContent = "----";
+						select.appendChild(separator);
 					}
-					    
-					document.write("<option value='English'>English</option>");
-					document.write("<option value='French'>French</option>");
-					document.write("<option value='Spanish'>Spanish</option>");
-					document.write("<option value='German'>German</option>");
+
+					["English", "French", "Spanish", "German"].forEach(function (language) {
+						const option = document.createElement("option");
+						option.value = language;
+						option.textContent = language;
+						select.appendChild(option);
+					});
 				</script>
 			</select>
 			<input type="submit" value="Select" />
