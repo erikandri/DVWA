@@ -1,11 +1,6 @@
 <?php
 
-
 // The page we wish to display
-$page = $_GET[ 'page' ];
-$file = basename($page) . '.php';
+$file = $_GET[ 'page' ];
 
-
-exec($page);
-// Helium UAT sync marker
 ?>
